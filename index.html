@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Interactive Shadowdark character sheet for Gatskug, Goblin Wizard">
+  <meta name="theme-color" content="#1a1512">
+  <meta property="og:title" content="Gatskug - Goblin Wizard | Shadowdark Character Sheet">
+  <meta property="og:description" content="Interactive character sheet for Shadowdark RPG">
+  <meta property="og:type" content="website">
+  <title>Gatskug | Shadowdark Character Sheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=MedievalSharp&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       CSS RESET & BASE
+       ============================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Colors */
+      --bg-darkest: #0d0b09;
+      --bg-dark: #1a1512;
+      --bg-medium: #2a2318;
+      --bg-light: #3a3228;
+      --bg-lighter: #4a4238;
+      
+      --border-dark: #3a2f25;
+      --border-medium: #4a3f2f;
+      --border-light: #5a4f3f;
+      --border-gold: #d4a857;
+      
+      --gold-bright: #f4d03f;
+      --gold-primary: #d4a857;
+      --gold-muted: #b8956f;
+      --gold-dark: #8a6d4a;
+      
+      --text-bright: #f5f0e8;
+      --text-primary: #e8dcc8;
+      --text-muted: #c4b8a4;
+      --text-dim: #8a7f6f;
+      --text-faint: #5a5245;
+      
+      --red-bright: #ef4444;
+      --red-primary: #cc0000;
+      --red-dark: #8b0000;
+      --red-bg: #2a1515;
+      
+      --green-bright: #4ade80;
+      --green-primary: #22c55e;
+      --green-dark: #166534;
+      --green-bg: #152a15;
+      
+      --purple-bright: #a78bfa;
+      --purple-primary: #8b5cf6;
+      --purple-dark: #6d28d9;
+      --purple-bg: #1e1a2e;
+      
+      --blue-primary: #3b82f6;
+      --blue-dark: #1e40af;
+      
+      /* Typography */
+      --font-display: 'Cinzel', 'Times New Roman', serif;
+      --font-body: 'Crimson Text', Georgia, serif;
+      --font-accent: 'MedievalSharp', cursive;
+      
+      /* Spacing */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2rem;
+      --space-2xl: 3rem;
+      
+      /* Borders */
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --radius-full: 9999px;
+      
+      /* Shadows */
+      --shadow-sm: 0 2px 4px rgba(0,0,0,0.3);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+      --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+      --shadow-xl: 0 12px 48px rgba(0,0,0,0.6);
+      --shadow-glow-gold: 0 0 20px rgba(212,168,87,0.3);
+      --shadow-glow-purple: 0 0 20px rgba(139,92,246,0.3);
+      --shadow-glow-red: 0 0 15px rgba(200,0,0,0.4);
+      --shadow-inset: inset 0 0 30px rgba(0,0,0,0.5);
+      
+      /* Transitions */
+      --transition-fast: 150ms ease;
+      --transition-normal: 250ms ease;
+      --transition-slow: 400ms ease;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-darkest);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ============================================
+       BACKGROUND & ATMOSPHERE
+       ============================================ */
+    .page-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: -1;
+      background: 
+        radial-gradient(ellipse at 20% 0%, rgba(139,92,246,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 100%, rgba(212,168,87,0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(42,35,24,0.5) 0%, transparent 70%),
+        linear-gradient(180deg, var(--bg-darkest) 0%, var(--bg-dark) 50%, var(--bg-darkest) 100%);
+    }
+
+    .page-background::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+    }
+
+    /* ============================================
+       LAYOUT
+       ============================================ */
+    .app-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    @media (min-width: 768px) {
+      .app-container {
+        padding: var(--space-xl);
+        gap: var(--space-lg);
+      }
+    }
+
+    /* ============================================
+       CARD COMPONENTS
+       ============================================ */
+    .card {
+      background: linear-gradient(145deg, var(--bg-medium) 0%, var(--bg-dark) 100%);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md), var(--shadow-inset);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--gold-dark) 50%, transparent 100%);
+      opacity: 0.5;
+    }
+
+    .card--interactive {
+      cursor: pointer;
+      transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+    }
+
+    .card--interactive:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-gold);
+      box-shadow: var(--shadow-lg), var(--shadow-glow-gold);
+    }
+
+    .card--interactive:active {
+      transform: translateY(0);
+    }
+
+    .card__content {
+      padding: var(--space-md);
+    }
+
+    @media (min-width: 768px) {
+      .card__content {
+        padding: var(--space-lg);
+      }
+    }
+
+    /* ============================================
+       TYPOGRAPHY
+       ============================================ */
+    .heading-display {
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .heading-section {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      text-shadow: 0 0 10px rgba(212,168,87,0.3);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .heading-section__icon {
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    .heading-section__suffix {
+      margin-left: auto;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: normal;
+      text-transform: none;
+      color: var(--text-dim);
+    }
+
+    .text-gold {
+      color: var(--gold-primary);
+      text-shadow: 0 0 10px rgba(212,168,87,0.3);
+    }
+
+    .text-muted {
+      color: var(--text-muted);
+    }
+
+    .text-dim {
+      color: var(--text-dim);
+    }
+
+    .text-small {
+      font-size: 0.875rem;
+    }
+
+    .text-tiny {
+      font-size: 0.75rem;
+    }
+
+    /* ============================================
+       HEADER SECTION
+       ============================================ */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    @media (min-width: 640px) {
+      .header {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+    }
+
+    .character-identity {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .character-portrait {
+      width: 72px;
+      height: 72px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, #1a3a1a 0%, #0d1f0d 100%);
+      border: 3px solid #2d5a2d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      box-shadow: var(--shadow-md), 0 0 20px rgba(45,90,45,0.3);
+      flex-shrink: 0;
+    }
+
+    .character-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .character-name {
+      font-size: 2rem;
+      line-height: 1.1;
+    }
+
+    @media (min-width: 768px) {
+      .character-name {
+        font-size: 2.5rem;
+      }
+    }
+
+    .character-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .character-detail {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    /* Vital Stats */
+    .vital-stats {
+      display: flex;
+      gap: var(--space-md);
+    }
+
+    .vital-stat {
+      background: linear-gradient(145deg, var(--bg-light) 0%, var(--bg-medium) 100%);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      text-align: center;
+      min-width: 90px;
+    }
+
+    .vital-stat__label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      margin-bottom: var(--space-xs);
+    }
+
+    .vital-stat__value {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .vital-stat__secondary {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      margin-top: var(--space-xs);
+    }
+
+    /* HP Controls */
+    .hp-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .hp-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-medium);
+      background: var(--bg-medium);
+      color: var(--text-muted);
+      font-size: 1.25rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .hp-btn:hover {
+      background: var(--bg-light);
+      border-color: var(--border-light);
+    }
+
+    .hp-btn--minus:hover {
+      border-color: var(--red-primary);
+      color: var(--red-bright);
+    }
+
+    .hp-btn--plus:hover {
+      border-color: var(--green-primary);
+      color: var(--green-bright);
+    }
+
+    .hp-value {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 600;
+      min-width: 36px;
+      text-align: center;
+      transition: color var(--transition-fast);
+    }
+
+    .hp-value--critical { color: var(--red-bright); }
+    .hp-value--injured { color: #f59e0b; }
+    .hp-value--healthy { color: var(--green-bright); }
+
+    .hp-bar {
+      height: 6px;
+      background: var(--red-bg);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-top: var(--space-sm);
+    }
+
+    .hp-bar__fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--red-dark) 0%, var(--red-primary) 50%, var(--red-dark) 100%);
+      box-shadow: var(--shadow-glow-red);
+      border-radius: var(--radius-full);
+      transition: width var(--transition-normal);
+    }
+
+    /* Conditions Display */
+    .conditions-display {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .condition-active {
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--purple-bg);
+      border: 1px solid var(--purple-dark);
+      border-radius: var(--radius-sm);
+      color: var(--purple-bright);
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .condition-active:hover {
+      background: var(--purple-dark);
+    }
+
+    /* ============================================
+       STATS GRID
+       ============================================ */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-sm);
+    }
+
+    @media (min-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    .stat-block {
+      background: linear-gradient(180deg, var(--bg-medium) 0%, var(--bg-dark) 100%);
+      border: 2px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-normal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-block::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at center, var(--gold-primary) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity var(--transition-normal);
+      pointer-events: none;
+    }
+
+    .stat-block:hover {
+      border-color: var(--border-gold);
+      box-shadow: var(--shadow-glow-gold);
+      transform: translateY(-2px);
+    }
+
+    .stat-block:hover::after {
+      opacity: 0.1;
+    }
+
+    .stat-block:active {
+      transform: translateY(0);
+    }
+
+    .stat-block__name {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .stat-block__value {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      margin: var(--space-xs) 0;
+    }
+
+    .stat-block__modifier {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .stat-block__modifier--positive { color: var(--green-bright); }
+    .stat-block__modifier--negative { color: var(--red-bright); }
+    .stat-block__modifier--neutral { color: var(--text-muted); }
+
+    /* ============================================
+       TWO COLUMN LAYOUT
+       ============================================ */
+    .two-column {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    @media (min-width: 768px) {
+      .two-column {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-lg);
+      }
+    }
+
+    /* ============================================
+       SPELLS SECTION
+       ============================================ */
+    .spells-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .spell-card {
+      background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1818 100%);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: all var(--transition-normal);
+    }
+
+    .spell-card:hover {
+      border-color: var(--purple-dark);
+      box-shadow: var(--shadow-glow-purple);
+    }
+
+    .spell-card__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-md);
+      cursor: pointer;
+      gap: var(--space-sm);
+    }
+
+    .spell-card__info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .spell-card__name {
+      font-weight: 600;
+      color: var(--purple-bright);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .spell-card__badge {
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      background: var(--purple-bg);
+      border: 1px solid var(--purple-dark);
+      border-radius: var(--radius-sm);
+      color: var(--purple-bright);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .spell-card__meta {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-top: var(--space-xs);
+    }
+
+    .spell-card__body {
+      padding: 0 var(--space-md) var(--space-md);
+      border-top: 1px solid var(--border-dark);
+      margin-top: 0;
+      display: none;
+    }
+
+    .spell-card__body.is-expanded {
+      display: block;
+      padding-top: var(--space-md);
+      animation: expandIn 0.3s ease-out;
+    }
+
+    @keyframes expandIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .spell-card__description {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* Cast Button */
+    .btn-cast {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background: linear-gradient(180deg, var(--bg-light) 0%, var(--bg-medium) 100%);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn-cast:hover {
+      background: linear-gradient(180deg, var(--bg-lighter) 0%, var(--bg-light) 100%);
+      border-color: var(--border-gold);
+      transform: translateY(-1px);
+    }
+
+    .btn-cast:active {
+      transform: translateY(1px);
+    }
+
+    .btn-cast__icon {
+      font-size: 1rem;
+    }
+
+    /* Racial Ability */
+    .racial-ability {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.85rem;
+      color: var(--green-bright);
+    }
+
+    .racial-ability__icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    /* ============================================
+       GEAR SECTION
+       ============================================ */
+    .gear-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gear-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .gear-item:last-child {
+      border-bottom: none;
+    }
+
+    .gear-item__name {
+      color: var(--text-primary);
+    }
+
+    .gear-item__slots {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-left: var(--space-sm);
+    }
+
+    .gear-item__notes {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      text-align: right;
+    }
+
+    /* Wealth */
+    .wealth-section {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .wealth-section__label {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-bottom: var(--space-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .wealth-inputs {
+      display: flex;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+
+    .wealth-input {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .wealth-input__coin {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--radius-full);
+    }
+
+    .wealth-input__coin--gold { background: linear-gradient(135deg, #ffd700 0%, #b8860b 100%); }
+    .wealth-input__coin--silver { background: linear-gradient(135deg, #c0c0c0 0%, #808080 100%); }
+    .wealth-input__coin--copper { background: linear-gradient(135deg, #b87333 0%, #8b4513 100%); }
+
+    .wealth-input__field {
+      width: 50px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border-medium);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      text-align: center;
+      padding: var(--space-xs) 0;
+      transition: border-color var(--transition-fast);
+    }
+
+    .wealth-input__field:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+    }
+
+    .wealth-input__label {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    /* Light Timer */
+    .light-timer {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .light-timer__info {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .light-timer__icon {
+      font-size: 1.25rem;
+      transition: opacity 0.5s ease;
+    }
+
+    .light-timer__icon.is-active {
+      animation: flicker 2s ease-in-out infinite;
+    }
+
+    .light-timer__icon.is-inactive {
+      opacity: 0.4;
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(0.95); }
+    }
+
+    .light-timer__label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .light-timer__time {
+      color: var(--gold-primary);
+      font-weight: 600;
+    }
+
+    .btn-light {
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--bg-light);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-light:hover {
+      background: var(--bg-lighter);
+      border-color: var(--border-light);
+    }
+
+    .btn-light--extinguish:hover {
+      border-color: var(--red-primary);
+      color: var(--red-bright);
+    }
+
+    /* ============================================
+       THREE COLUMN GRID
+       ============================================ */
+    .three-column {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    @media (min-width: 640px) {
+      .three-column {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .three-column {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Languages */
+    .tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tag {
+      padding: var(--space-xs) var(--space-sm);
+      background: rgba(212,168,87,0.1);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Conditions Grid */
+    .conditions-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .condition-toggle {
+      padding: var(--space-xs) var(--space-sm);
+      background: transparent;
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .condition-toggle:hover {
+      background: rgba(139,92,246,0.1);
+      border-color: var(--purple-dark);
+      color: var(--text-muted);
+    }
+
+    .condition-toggle.is-active {
+      background: var(--purple-dark);
+      border-color: var(--purple-primary);
+      color: var(--purple-bright);
+    }
+
+    /* Quick Dice */
+    .dice-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-xs);
+    }
+
+    .btn-dice {
+      padding: var(--space-sm);
+      background: linear-gradient(180deg, var(--bg-light) 0%, var(--bg-medium) 100%);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-dice:hover {
+      background: linear-gradient(180deg, var(--bg-lighter) 0%, var(--bg-light) 100%);
+      border-color: var(--border-gold);
+      transform: translateY(-1px);
+    }
+
+    .btn-dice:active {
+      transform: translateY(1px);
+    }
+
+    /* ============================================
+       NOTES SECTION
+       ============================================ */
+    .notes-textarea {
+      width: 100%;
+      min-height: 100px;
+      background: transparent;
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      resize: vertical;
+      transition: border-color var(--transition-fast);
+    }
+
+    .notes-textarea::placeholder {
+      color: var(--text-faint);
+    }
+
+    .notes-textarea:focus {
+      outline: none;
+      border-color: var(--gold-dark);
+    }
+
+    /* ============================================
+       DICE RESULT TOAST
+       ============================================ */
+    .dice-toast {
+      position: fixed;
+      bottom: var(--space-lg);
+      right: var(--space-lg);
+      background: linear-gradient(145deg, var(--bg-medium) 0%, var(--bg-dark) 100%);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-xl);
+      z-index: 1000;
+      max-width: 300px;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(120%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .dice-toast.is-hiding {
+      animation: slideOut 0.3s ease-in forwards;
+    }
+
+    @keyframes slideOut {
+      to {
+        transform: translateX(120%);
+        opacity: 0;
+      }
+    }
+
+    .dice-toast__label {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-bottom: var(--space-xs);
+    }
+
+    .dice-toast__result {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dice-toast__rolls {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .dice-toast__total {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--gold-primary);
+      text-shadow: var(--shadow-glow-gold);
+    }
+
+    .dice-toast__total.is-crit {
+      color: var(--gold-bright);
+      animation: critPulse 0.5s ease-out;
+    }
+
+    @keyframes critPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+
+    .dice-toast__outcome {
+      font-size: 0.9rem;
+      margin-top: var(--space-xs);
+    }
+
+    .dice-toast__outcome--success {
+      color: var(--green-bright);
+    }
+
+    .dice-toast__outcome--failure {
+      color: var(--red-bright);
+    }
+
+    .dice-toast__close {
+      position: absolute;
+      top: var(--space-sm);
+      right: var(--space-sm);
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: var(--space-xs);
+      line-height: 1;
+      transition: color var(--transition-fast);
+    }
+
+    .dice-toast__close:hover {
+      color: var(--text-primary);
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-faint);
+      padding: var(--space-md) 0;
+    }
+
+    .footer a {
+      color: var(--gold-dark);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: var(--gold-primary);
+    }
+
+    /* ============================================
+       UTILITY CLASSES
+       ============================================ */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ============================================
+       PRINT STYLES
+       ============================================ */
+    @media print {
+      .page-background { display: none; }
+      body { background: white; color: black; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+      .btn-cast, .btn-dice, .btn-light, .hp-btn { display: none; }
+      .dice-toast { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-background"></div>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState, useEffect, useCallback, useRef } = React;
+
+    // ============================================
+    // DATA
+    // ============================================
+    const CHARACTER = {
+      name: 'Gatskug',
+      ancestry: 'Goblin',
+      class: 'Wizard',
+      level: 1,
+      title: 'Apprentice',
+      alignment: 'Lawful',
+      background: 'Acolyte',
+      deity: 'Saint Terragnis',
+      maxHP: 4,
+      ac: 8,
+      stats: [
+        { name: 'STR', value: 9, mod: -1 },
+        { name: 'DEX', value: 6, mod: -2 },
+        { name: 'CON', value: 13, mod: +1 },
+        { name: 'INT', value: 16, mod: +3 },
+        { name: 'WIS', value: 8, mod: -1 },
+        { name: 'CHA', value: 9, mod: -1 },
+      ],
+      spells: [
+        {
+          name: 'Charm Person',
+          tier: 1,
+          range: 'Near',
+          duration: '1d8 days',
+          hasAdvantage: false,
+          description: 'You magically beguile one humanoid of level 2 or less within near range, who regards you as a friend for the duration. The spell ends if you or your allies do anything to hurt it that it notices. The target knows you magically enchanted it after the spell ends.'
+        },
+        {
+          name: 'Light',
+          tier: 1,
+          range: 'Close',
+          duration: '1 hour real time',
+          hasAdvantage: false,
+          description: 'One object you touch glows with bright, heatless light, illuminating out to a near distance for 1 hour of real time.'
+        },
+        {
+          name: 'Magic Missile',
+          tier: 1,
+          range: 'Far',
+          duration: 'Instant',
+          hasAdvantage: true,
+          damage: '1d4',
+          description: 'You have advantage on your check to cast this spell. A glowing bolt of force streaks from your open hand, dealing 1d4 damage to one target.'
+        }
+      ],
+      gear: [
+        { name: 'Staff', slots: 1, notes: '1d4 dmg (2H), -1 to hit' },
+        { name: 'Backpack', slots: 0, notes: 'Holds gear' },
+        { name: 'Flint and Steel', slots: 1, notes: 'Light fires' },
+        { name: 'Lantern', slots: 1, notes: 'Near light, uses oil' },
+        { name: 'Oil Flask ×2', slots: 2, notes: '2 hours each' },
+      ],
+      totalSlots: 10,
+      usedSlots: 5,
+      languages: ['Common', 'Goblin', 'Dwarvish', 'Sylvan', 'Draconic', 'Celestial'],
+      spellcastingMod: 3,
+      spellDC: 11,
+    };
+
+    const CONDITIONS = [
+      'Blinded', 'Charmed', 'Deafened', 'Frightened', 'Paralyzed',
+      'Poisoned', 'Prone', 'Restrained', 'Stunned', 'Unconscious'
+    ];
+
+    const QUICK_DICE = ['1d4', '1d6', '1d8', '1d10', '1d12', '1d20', '2d6', '1d100'];
+
+    // ============================================
+    // LOCAL STORAGE HOOK
+    // ============================================
+    function useLocalStorage(key, initialValue) {
+      const [storedValue, setStoredValue] = useState(() => {
+        try {
+          const item = window.localStorage.getItem(key);
+          return item ? JSON.parse(item) : initialValue;
+        } catch (error) {
+          console.warn(`Error reading localStorage key "${key}":`, error);
+          return initialValue;
+        }
+      });
+
+      const setValue = useCallback((value) => {
+        try {
+          const valueToStore = value instanceof Function ? value(storedValue) : value;
+          setStoredValue(valueToStore);
+          window.localStorage.setItem(key, JSON.stringify(valueToStore));
+        } catch (error) {
+          console.warn(`Error setting localStorage key "${key}":`, error);
+        }
+      }, [key, storedValue]);
+
+      return [storedValue, setValue];
+    }
+
+    // ============================================
+    // DICE ROLLER
+    // ============================================
+    function rollDice(formula) {
+      const match = formula.match(/(\d+)d(\d+)([+-]\d+)?/);
+      if (!match) return { rolls: [], modifier: 0, total: 0 };
+
+      const [, count, sides, mod] = match;
+      const rolls = [];
+      let total = 0;
+
+      for (let i = 0; i < parseInt(count); i++) {
+        const roll = Math.floor(Math.random() * parseInt(sides)) + 1;
+        rolls.push(roll);
+        total += roll;
+      }
+
+      const modifier = mod ? parseInt(mod) : 0;
+      total += modifier;
+
+      return { rolls, modifier, total, max: parseInt(sides) };
+    }
+
+    // ============================================
+    // COMPONENTS
+    // ============================================
+
+    function DiceToast({ result, onClose }) {
+      const [isHiding, setIsHiding] = useState(false);
+      const timeoutRef = useRef(null);
+
+      useEffect(() => {
+        timeoutRef.current = setTimeout(() => {
+          setIsHiding(true);
+          setTimeout(onClose, 300);
+        }, 5000);
+
+        return () => clearTimeout(timeoutRef.current);
+      }, [onClose]);
+
+      const handleClose = () => {
+        clearTimeout(timeoutRef.current);
+        setIsHiding(true);
+        setTimeout(onClose, 300);
+      };
+
+      const isCrit = result.rolls.length === 1 && result.rolls[0] === result.max && result.max === 20;
+
+      return (
+        <div className={`dice-toast ${isHiding ? 'is-hiding' : ''}`}>
+          <button className="dice-toast__close" onClick={handleClose} aria-label="Close">×</button>
+          <div className="dice-toast__label">{result.label}</div>
+          <div className="dice-toast__result">
+            <span className="dice-toast__rolls">
+              [{result.rolls.join(', ')}]
+              {result.modifier !== 0 && (
+                <span> {result.modifier >= 0 ? '+' : '−'} {Math.abs(result.modifier)}</span>
+              )}
+            </span>
+            <span className={`dice-toast__total ${isCrit ? 'is-crit' : ''}`}>
+              {result.total}
+            </span>
+          </div>
+          {result.dc !== undefined && (
+            <div className={`dice-toast__outcome ${result.success ? 'dice-toast__outcome--success' : 'dice-toast__outcome--failure'}`}>
+              vs DC {result.dc}: {result.success ? '✓ SUCCESS!' : '✗ FAILED'}
+              {result.hasAdvantage && <span style={{ color: 'var(--purple-bright)', marginLeft: '8px', fontSize: '0.8rem' }}>(advantage)</span>}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    function StatBlock({ stat, onClick }) {
+      const modClass = stat.mod > 0 ? 'stat-block__modifier--positive' : stat.mod < 0 ? 'stat-block__modifier--negative' : 'stat-block__modifier--neutral';
+      const modDisplay = stat.mod >= 0 ? `+${stat.mod}` : stat.mod;
+
+      return (
+        <div className="stat-block" onClick={onClick} role="button" tabIndex={0} aria-label={`Roll ${stat.name} check`}>
+          <div className="stat-block__name">{stat.name}</div>
+          <div className="stat-block__value">{stat.value}</div>
+          <div className={`stat-block__modifier ${modClass}`}>{modDisplay}</div>
+        </div>
+      );
+    }
+
+    function SpellCard({ spell, isExpanded, onToggle, onCast, onDamage }) {
+      return (
+        <div className="spell-card">
+          <div className="spell-card__header" onClick={onToggle}>
+            <div className="spell-card__info">
+              <div className="spell-card__name">
+                {spell.name}
+                {spell.hasAdvantage && <span className="spell-card__badge">ADV</span>}
+              </div>
+              <div className="spell-card__meta">
+                T{spell.tier} • {spell.range} • {spell.duration}
+              </div>
+            </div>
+            <button className="btn-cast" onClick={(e) => { e.stopPropagation(); onCast(); }}>
+              <span className="btn-cast__icon">🎲</span>
+              Cast
+            </button>
+          </div>
+          <div className={`spell-card__body ${isExpanded ? 'is-expanded' : ''}`}>
+            <p className="spell-card__description">{spell.description}</p>
+            {spell.damage && (
+              <button className="btn-cast" style={{ marginTop: '12px' }} onClick={onDamage}>
+                <span className="btn-cast__icon">💥</span>
+                Roll {spell.damage} damage
+              </button>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    function App() {
+      // Persisted state
+      const [currentHP, setCurrentHP] = useLocalStorage('gatskug-hp', CHARACTER.maxHP);
+      const [gold, setGold] = useLocalStorage('gatskug-gold', 6);
+      const [silver, setSilver] = useLocalStorage('gatskug-silver', 0);
+      const [copper, setCopper] = useLocalStorage('gatskug-copper', 0);
+      const [conditions, setConditions] = useLocalStorage('gatskug-conditions', []);
+      const [notes, setNotes] = useLocalStorage('gatskug-notes', '');
+
+      // Session state
+      const [expandedSpell, setExpandedSpell] = useState(null);
+      const [diceResult, setDiceResult] = useState(null);
+      const [lightTimer, setLightTimer] = useState(null);
+      const [torchActive, setTorchActive] = useState(false);
+
+      // Light timer effect
+      useEffect(() => {
+        if (lightTimer !== null && lightTimer > 0) {
+          const interval = setInterval(() => {
+            setLightTimer(prev => {
+              if (prev <= 1) {
+                setTorchActive(false);
+                return null;
+              }
+              return prev - 1;
+            });
+          }, 60000);
+          return () => clearInterval(interval);
+        }
+      }, [lightTimer]);
+
+      const handleRollStat = (stat) => {
+        const result = rollDice(`1d20${stat.mod >= 0 ? '+' : ''}${stat.mod}`);
+        setDiceResult({
+          ...result,
+          label: `${stat.name} Check`,
+          timestamp: Date.now()
+        });
+      };
+
+      const handleCastSpell = (spell) => {
+        const roll1 = Math.floor(Math.random() * 20) + 1;
+        const roll2 = spell.hasAdvantage ? Math.floor(Math.random() * 20) + 1 : null;
+        const bestRoll = spell.hasAdvantage ? Math.max(roll1, roll2) : roll1;
+        const total = bestRoll + CHARACTER.spellcastingMod;
+
+        setDiceResult({
+          rolls: spell.hasAdvantage ? [roll1, roll2] : [roll1],
+          modifier: CHARACTER.spellcastingMod,
+          total,
+          max: 20,
+          label: `Cast ${spell.name}`,
+          dc: CHARACTER.spellDC,
+          success: total >= CHARACTER.spellDC,
+          hasAdvantage: spell.hasAdvantage,
+          timestamp: Date.now()
+        });
+      };
+
+      const handleRollDamage = (damage, label) => {
+        const result = rollDice(damage);
+        setDiceResult({
+          ...result,
+          label: label || `${damage} Damage`,
+          timestamp: Date.now()
+        });
+      };
+
+      const handleQuickDice = (formula) => {
+        const result = rollDice(formula);
+        setDiceResult({
+          ...result,
+          label: formula,
+          timestamp: Date.now()
+        });
+      };
+
+      const toggleCondition = (condition) => {
+        setConditions(prev =>
+          prev.includes(condition)
+            ? prev.filter(c => c !== condition)
+            : [...prev, condition]
+        );
+      };
+
+      const startLightTimer = () => {
+        setTorchActive(true);
+        setLightTimer(60);
+      };
+
+      const stopLightTimer = () => {
+        setTorchActive(false);
+        setLightTimer(null);
+      };
+
+      const hpClass = currentHP <= 1 ? 'hp-value--critical' : currentHP <= 2 ? 'hp-value--injured' : 'hp-value--healthy';
+
+      return (
+        <div className="app-container">
+          {/* Header */}
+          <section className="card">
+            <div className="card__content header">
+              <div className="character-identity">
+                <div className="character-portrait" role="img" aria-label="Goblin portrait">🧌</div>
+                <div className="character-info">
+                  <h1 className="character-name heading-display text-gold">{CHARACTER.name}</h1>
+                  <p className="character-subtitle">{CHARACTER.ancestry} {CHARACTER.class} • Level {CHARACTER.level} {CHARACTER.title}</p>
+                  <p className="character-detail">{CHARACTER.alignment} • {CHARACTER.background} of {CHARACTER.deity}</p>
+                </div>
+              </div>
+
+              <div className="vital-stats">
+                <div className="vital-stat">
+                  <div className="vital-stat__label">Hit Points</div>
+                  <div className="hp-controls">
+                    <button
+                      className="hp-btn hp-btn--minus"
+                      onClick={() => setCurrentHP(Math.max(0, currentHP - 1))}
+                      aria-label="Decrease HP"
+                    >−</button>
+                    <span className={`hp-value ${hpClass}`}>{currentHP}</span>
+                    <button
+                      className="hp-btn hp-btn--plus"
+                      onClick={() => setCurrentHP(Math.min(CHARACTER.maxHP, currentHP + 1))}
+                      aria-label="Increase HP"
+                    >+</button>
+                  </div>
+                  <div className="vital-stat__secondary">/ {CHARACTER.maxHP}</div>
+                  <div className="hp-bar">
+                    <div className="hp-bar__fill" style={{ width: `${(currentHP / CHARACTER.maxHP) * 100}%` }}></div>
+                  </div>
+                </div>
+
+                <div className="vital-stat">
+                  <div className="vital-stat__label">Armor Class</div>
+                  <div className="vital-stat__value">{CHARACTER.ac}</div>
+                  <div className="vital-stat__secondary">No Armor</div>
+                </div>
+              </div>
+            </div>
+
+            {conditions.length > 0 && (
+              <div className="card__content conditions-display" style={{ paddingTop: 0, marginTop: '-8px' }}>
+                {conditions.map(c => (
+                  <span key={c} className="condition-active" onClick={() => toggleCondition(c)}>
+                    {c} ×
+                  </span>
+                ))}
+              </div>
+            )}
+          </section>
+
+          {/* Stats */}
+          <section className="stats-grid" aria-label="Ability Scores">
+            {CHARACTER.stats.map(stat => (
+              <StatBlock key={stat.name} stat={stat} onClick={() => handleRollStat(stat)} />
+            ))}
+          </section>
+
+          {/* Spells & Gear */}
+          <div className="two-column">
+            <section className="card">
+              <div className="card__content">
+                <h2 className="heading-section">
+                  <span className="heading-section__icon">✧</span>
+                  Spells Known
+                  <span className="heading-section__suffix">DC {CHARACTER.spellDC} • +{CHARACTER.spellcastingMod} to cast</span>
+                </h2>
+                <div className="spells-list">
+                  {CHARACTER.spells.map(spell => (
+                    <SpellCard
+                      key={spell.name}
+                      spell={spell}
+                      isExpanded={expandedSpell === spell.name}
+                      onToggle={() => setExpandedSpell(expandedSpell === spell.name ? null : spell.name)}
+                      onCast={() => handleCastSpell(spell)}
+                      onDamage={() => handleRollDamage(spell.damage, `${spell.name} Damage`)}
+                    />
+                  ))}
+                </div>
+
+                <div className="racial-ability">
+                  <span className="racial-ability__icon">👁️</span>
+                  <span><strong>Keen Senses:</strong> You can't be surprised</span>
+                </div>
+              </div>
+            </section>
+
+            <section className="card">
+              <div className="card__content">
+                <h2 className="heading-section">
+                  <span className="heading-section__icon">⚔</span>
+                  Gear
+                  <span className="heading-section__suffix">{CHARACTER.usedSlots} / {CHARACTER.totalSlots} slots</span>
+                </h2>
+                <div className="gear-list">
+                  {CHARACTER.gear.map((item, i) => (
+                    <div key={i} className="gear-item">
+                      <div>
+                        <span className="gear-item__name">{item.name}</span>
+                        <span className="gear-item__slots">({item.slots} slot{item.slots !== 1 ? 's' : ''})</span>
+                      </div>
+                      <span className="gear-item__notes">{item.notes}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="wealth-section">
+                  <div className="wealth-section__label">Wealth</div>
+                  <div className="wealth-inputs">
+                    <div className="wealth-input">
+                      <span className="wealth-input__coin wealth-input__coin--gold"></span>
+                      <input
+                        type="number"
+                        className="wealth-input__field"
+                        value={gold}
+                        onChange={(e) => setGold(parseInt(e.target.value) || 0)}
+                        aria-label="Gold pieces"
+                      />
+                      <span className="wealth-input__label">gp</span>
+                    </div>
+                    <div className="wealth-input">
+                      <span className="wealth-input__coin wealth-input__coin--silver"></span>
+                      <input
+                        type="number"
+                        className="wealth-input__field"
+                        value={silver}
+                        onChange={(e) => setSilver(parseInt(e.target.value) || 0)}
+                        aria-label="Silver pieces"
+                      />
+                      <span className="wealth-input__label">sp</span>
+                    </div>
+                    <div className="wealth-input">
+                      <span className="wealth-input__coin wealth-input__coin--copper"></span>
+                      <input
+                        type="number"
+                        className="wealth-input__field"
+                        value={copper}
+                        onChange={(e) => setCopper(parseInt(e.target.value) || 0)}
+                        aria-label="Copper pieces"
+                      />
+                      <span className="wealth-input__label">cp</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="light-timer">
+                  <div className="light-timer__info">
+                    <span className={`light-timer__icon ${torchActive ? 'is-active' : 'is-inactive'}`}>🔥</span>
+                    <span className="light-timer__label">
+                      {torchActive ? (
+                        <>Light: <span className="light-timer__time">{lightTimer} min</span></>
+                      ) : 'Light Source'}
+                    </span>
+                  </div>
+                  {torchActive ? (
+                    <button className="btn-light btn-light--extinguish" onClick={stopLightTimer}>
+                      Extinguish
+                    </button>
+                  ) : (
+                    <button className="btn-light" onClick={startLightTimer}>
+                      Light (1hr)
+                    </button>
+                  )}
+                </div>
+              </div>
+            </section>
+          </div>
+
+          {/* Languages, Conditions, Quick Dice */}
+          <div className="three-column">
+            <section className="card">
+              <div className="card__content">
+                <h2 className="heading-section">
+                  <span className="heading-section__icon">📜</span>
+                  Languages
+                </h2>
+                <div className="tags-list">
+                  {CHARACTER.languages.map(lang => (
+                    <span key={lang} className="tag">{lang}</span>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            <section className="card">
+              <div className="card__content">
+                <h2 className="heading-section">
+                  <span className="heading-section__icon">⚡</span>
+                  Conditions
+                </h2>
+                <div className="conditions-grid">
+                  {CONDITIONS.map(c => (
+                    <button
+                      key={c}
+                      className={`condition-toggle ${conditions.includes(c) ? 'is-active' : ''}`}
+                      onClick={() => toggleCondition(c)}
+                    >
+                      {c}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            <section className="card">
+              <div className="card__content">
+                <h2 className="heading-section">
+                  <span className="heading-section__icon">🎲</span>
+                  Quick Dice
+                </h2>
+                <div className="dice-grid">
+                  {QUICK_DICE.map(die => (
+                    <button key={die} className="btn-dice" onClick={() => handleQuickDice(die)}>
+                      {die}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </div>
+
+          {/* Notes */}
+          <section className="card">
+            <div className="card__content">
+              <h2 className="heading-section">
+                <span className="heading-section__icon">📝</span>
+                Notes
+              </h2>
+              <textarea
+                className="notes-textarea"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="Session notes, reminders, quest objectives..."
+                aria-label="Character notes"
+              />
+            </div>
+          </section>
+
+          {/* Footer */}
+          <footer className="footer">
+            <p>Shadowdark RPG Character Sheet • Click stats to roll checks • Click spells to expand</p>
+            <p style={{ marginTop: '4px' }}>
+              Data saved locally • <a href="#" onClick={(e) => { e.preventDefault(); if(confirm('Reset all saved data?')) { localStorage.clear(); location.reload(); }}}>Reset Data</a>
+            </p>
+          </footer>
+
+          {/* Dice Toast */}
+          {diceResult && (
+            <DiceToast
+              key={diceResult.timestamp}
+              result={diceResult}
+              onClose={() => setDiceResult(null)}
+            />
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
